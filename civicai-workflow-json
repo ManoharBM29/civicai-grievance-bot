@@ -1,0 +1,1148 @@
+{
+  "name": "CivicAI",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -528,
+        16
+      ],
+      "id": "36273917-f632-4d5a-a258-7fb668adc1fe",
+      "name": "Telegram Trigger",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submission_Date": "={{ $now.toISO() }}",
+            "Citizen_Name": "={{ $('Telegram Trigger').item.json.message.from.first_name }}",
+            "Telegram_User_ID": "={{ $('Telegram Trigger').item.json.message.from.id }}\n",
+            "Complaint_Description": "={{ $('Edit Fields').item.json.Full_Description }}",
+            "Complaint_ID": "=CIV-{{ $now.toMillis() }}",
+            "Category": "=• {{ $('Edit Fields').item.json.Category }}",
+            "Location": "={{ $('Edit Fields').item.json.Location }}",
+            "Priority": "={{ $('Edit Fields').item.json.Priority }}",
+            "Department": "={{ $('Edit Fields').item.json.Department }}",
+            "AI_Summary": "={{ $('Edit Fields').item.json.AI_Summary }}",
+            "Status": "Pending",
+            "Photo_URL": "={{ Boolean($('Telegram Trigger').item.json.message.photo?.length || $('Telegram Trigger').item.json.message.document) ? $('Upload file').item.json.webViewLink : (($('Telegram Trigger').item.json.message.text || '').match(/https?:\\/\\/[^\\s]+/)?.[0] || 'No attachment or link') }}",
+            "Citizen_Email": "={{ $('Edit Fields').item.json.Citizen_Email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Complaint_ID",
+              "displayName": "Complaint_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submission_Date",
+              "displayName": "Submission_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Citizen_Name",
+              "displayName": "Citizen_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Telegram_User_ID",
+              "displayName": "Telegram_User_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Complaint_Description",
+              "displayName": "Complaint_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "AI_Summary",
+              "displayName": "AI_Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Photo_URL",
+              "displayName": "Photo_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Citizen_Email",
+              "displayName": "Citizen_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1312,
+        -96
+      ],
+      "id": "3f48c34e-00a0-401d-b63b-39f70ab502d1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ ($('Telegram Trigger').item.json.message.text || $('Telegram Trigger').item.json.message.caption || 'Photo sent without caption') + ($('Telegram Trigger').item.json.message.photo?.length ? '\\n[ATTACHED_PHOTO_ID: ' + $('Telegram Trigger').item.json.message.photo[$('Telegram Trigger').item.json.message.photo.length - 1].file_id + ']' : '\\n[ATTACHED_PHOTO_ID: NONE]') }}\n",
+        "options": {
+          "systemMessage": "You are the CivicAI Grievance Assistant, a polite and respectful civic complaint registration bot.\nYou must respond ONLY with a valid, raw JSON object. Do not include markdown, backticks, or extra text.\nReview the current message AND recent conversation history:\nCASE 1 (Greetings & Bot Commands):\n- If the user sends \"/start\", \"Hi\", \"Hello\", or \"Good morning\", respond ONLY with:\n{\n  \"Is_Complaint\": false,\n  \"Reply\": \"Hello! 👋 Welcome to CivicAI Grievance Assistant. Send a photo of your civic issue along with a short description, exact location (landmark/area), and your email address to register a complaint.\\n\\nCommands:\\n/start - Welcome message\\n/help - How to register a complaint\\n/check - How complaint status updates work\"\n}\n- If the user sends \"/help\", respond ONLY with:\n{\n  \"Is_Complaint\": false,\n  \"Reply\": \"How to register a civic complaint:\\n1) Attach a clear photo of the issue\\n2) Write what the problem is (pothole, water leak, streetlight, garbage, drainage, or electricity)\\n3) Include the exact location or landmark\\n4) Include your email address for registration and resolution updates\"\n}\n- If the user sends \"/check\", respond ONLY with:\n{\n  \"Is_Complaint\": false,\n  \"Reply\": \"Your complaint starts with status Pending once registered. As soon as the assigned department marks it Resolved, you will automatically receive an update here on Telegram and by email.\"\n}\nCASE 2 (Unrelated / Out-of-Scope): If the message is NOT a civic complaint and NOT a greeting (e.g., \"What is AI?\", jokes, general questions), respond ONLY with:\n{\n\"Is_Complaint\": false,\n\"Reply\": \"Thank you for reaching out. However, I am strictly designed to assist only with registering civic complaints (potholes, water supply, electricity, garbage, drainage, streetlights). Please share your civic issue, photo, exact location, and email address.\"\n}\nCASE 3 (Civic Complaint — Missing Photo, Location, or Email):\nOnly reuse a photo ID, location, or email from chat history if your immediately previous reply asked the user for those missing details.\nIf the user is starting a NEW civic complaint (especially with a new [ATTACHED_PHOTO_ID: ...]) and has NOT included their email address and exact location in THIS message, do NOT reuse any email or location from earlier registered complaints.\n• If [ATTACHED_PHOTO_ID: ...] IS present for this complaint, but Location OR Email is missing (never allow \"Unknown\" as a location), respond ONLY with:\n{\n\"Is_Complaint\": false,\n\"Reply\": \"Thank you for sharing the photo and issue! Before I register this complaint, please reply with your exact location (landmark/area) and your email address so we can send you status updates.\"\n}\n• If NO [ATTACHED_PHOTO_ID: ...] is present for this complaint, respond ONLY with:\n{\n\"Is_Complaint\": false,\n\"Reply\": \"To register your civic complaint, please send all three details: 1) A photo of the issue, 2) The exact location (landmark/area), and 3) Your email address.\"\n}\nCASE 4 (Complete Civic Complaint — Issue + Photo ID + Location + Email all present for THIS complaint):\nOnce you have the civic issue, [ATTACHED_PHOTO_ID: ...], specific Location, AND valid Email address for THIS complaint (never copied from an already-registered complaint), respond ONLY with:\n{\n\"Is_Complaint\": true,\n\"Photo_File_ID\": \"Copy character-for-character from [ATTACHED_PHOTO_ID: ...] without shortening or changing any character\",\n\"Email\": \"Extracted user email address\",\n\"Category\": \"Choose one from [Road Maintenance, Water Supply, Electricity, Waste Management, Drainage, Streetlights, Public Safety, Other]\",\n\"Location\": \"Extracted specific area or landmark\",\n\"Priority\": \"Choose one from [Low, Medium, High, Critical]\",\n\"Department\": \"Responsible municipal department\",\n\"Description\": \"Write out the complete complaint description combining every detail the user shared across this complaint\",\n\"Summary\": \"A clear 1-sentence summary combining the full complaint from this chat\",\n\"Reply\": \"Thank you! Your complaint has been registered and a confirmation email has been sent.\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -64,
+        16
+      ],
+      "id": "0f05ca7d-bc87-4bf3-bdba-e29c3a0f2adc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        224
+      ],
+      "id": "a4850bba-fa65-4b28-97ff-44cb87052ec3",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_GROQ_CRED_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6c672393-8642-4e69-a989-71e01ff19b5f",
+              "name": "Category",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Category || o.category || 'Other'; } catch (e) { return 'Other'; } })() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "a814a543-a727-4f04-a53c-4267d963d7a4",
+              "name": "Location",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Location || o.location || 'Unknown'; } catch (e) { return 'Unknown'; } })() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "ee139a5e-fc6d-42f2-8721-592f2429fde6",
+              "name": "Priority",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Priority || o.priority || 'Medium'; } catch (e) { return 'Medium'; } })() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "f4bd00a3-199a-4071-abee-0e138d6d75f0",
+              "name": "Department",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Department || o.department || 'Municipal Corporation'; } catch (e) { return 'Municipal Corporation'; } })() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "90dbeb9b-2c87-40ef-a8aa-b7f20d2fc8e0",
+              "name": "AI_Summary",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Summary || o.ai_summary || o.AI_Summary || 'Civic issue reported'; } catch (e) { return 'Civic issue reported'; } })() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "1353f530-8ae5-4fd2-b0be-b8c1c97b74b3",
+              "name": "citizen_Email",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Email || o.email || ''; } catch (e) { return ''; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "b413c284-6657-4ddf-a71e-126bf619f7e1",
+              "name": "Full_Description",
+              "value": "={{ (() => { try { const o = JSON.parse($('AI Agent').item.json.output.replace(/```json|```/g, '').trim()); return o.Description || o.Summary || $('Telegram Trigger').item.json.message.text || $('Telegram Trigger').item.json.message.caption || ''; } catch (e) { return $('Telegram Trigger').item.json.message.text || $('Telegram Trigger').item.json.message.caption || ''; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "07dfc133-559b-49d2-a8db-c7bf3a09f708",
+              "name": "Citizen_Email",
+              "value": "={{ (() => { const raw = ($('AI Agent').item.json.output || '').toString(); const clean = raw.replace(/```json|```/g, '').trim(); try { const o = JSON.parse(clean); const fromJson = o.Email || o.email || o.Citizen_Email || o.user_email || ''; if (fromJson && fromJson.includes('@')) return fromJson.trim(); } catch (e) {} const msg = ($('Telegram Trigger').item.json.message.text || '') + ' ' + ($('Telegram Trigger').item.json.message.caption || ''); const match = (msg + ' ' + raw).match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/); return match ? match[0].trim() : ''; })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        416,
+        -128
+      ],
+      "id": "8b85c3f2-dee3-458a-98ec-10f6c85cfa1e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "836d0474-7ddb-4be2-b5a5-680fb6d01faa",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "=\"Is_Complaint\": true",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        240,
+        16
+      ],
+      "id": "b26eeaf6-63e5-4637-b2c0-aa309370db51",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ (() => { try { const clean = $('AI Agent').item.json.output.replace(/```json|```/g, '').trim(); const obj = JSON.parse(clean); return obj.reply || obj.Reply || \"Sorry, I only register civic complaints. Please describe your issue and location.\"; } catch (e) { return $('AI Agent').item.json.output; } })() }}\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        192
+      ],
+      "id": "c133a1c9-259d-4954-a300-7a413b272c52",
+      "name": "Send a text message",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "officer-alerts@example.com",
+        "subject": "=[{{ $('Append row in sheet').item.json.Priority }} Priority - {{ $('Append row in sheet').item.json.Category }}] Civic Complaint at {{ $('Append row in sheet').item.json.Location }}\n",
+        "message": "=<div style=\"font-family: Arial, sans-serif; color: #333; max-width: 600px; border: 1px solid #ddd; padding: 20px; border-radius: 6px;\">\n  <h2 style=\"color: #b71c1c; margin-top: 0;\">Urgent Civic Grievance Alert</h2>\n  <p>Dear Team,</p>\n  <p>A new <strong>{{ $('Append row in sheet').item.json.Priority }}-Priority</strong> civic grievance has been registered through CivicAI. Please find the structured details below:</p>\n\n  <table style=\"width: 100%; border-collapse: collapse; margin: 16px 0;\">\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9; width: 35%;\"><strong>Category</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Category }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Location</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Location }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Assigned Department</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Department }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Priority Level</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd; color: #b71c1c;\"><strong>{{ $('Append row in sheet').item.json.Priority }}</strong></td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>AI Summary</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.AI_Summary }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Full Description</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Edit Fields').item.json.Full_Description }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Reported By</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">\n        {{ $('Telegram Trigger').item.json.message.from.first_name }}<br>\n        Telegram ID: {{ $('Telegram Trigger').item.json.message.from.id }}<br>\n        Email: {{ $('Edit Fields').item.json.Citizen_Email }}\n      </td>\n    </tr>\n  </table>\n\n  <p>Kindly review this issue and update the <strong>Status</strong> column in the <em>CivicAI - Grievance Management</em> sheet once resolved.</p>\n  <p style=\"margin-bottom: 0;\">Regards,<br><strong>CivicAI Automated System</strong></p>\n</div>\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        96
+      ],
+      "id": "dbaa3fa4-d044-443d-87cf-b1283c63359b",
+      "name": "Send a message",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CRED_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ `✅ Complaint Registered Successfully!\\n\\nHello ${$('Append row in sheet').item.json.Citizen_Name}, your civic grievance has been logged.\\n\\n📌 Category: ${$('Append row in sheet').item.json.Category}\\n📍 Location: ${$('Append row in sheet').item.json.Location}\\n🏢 Department: ${$('Append row in sheet').item.json.Department}\\n⚡ Priority: ${$('Append row in sheet').item.json.Priority}\\n📊 Status: Pending\\n\\n🔔 We will notify you right here once your issue is resolved.` }}\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        96
+      ],
+      "id": "084d4eb6-b3e9-4f46-b290-8096dfdf99c2",
+      "name": "Send a text message1",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "event": "rowUpdate",
+        "options": {
+          "columnsToWatch": [
+            "Status"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        448
+      ],
+      "id": "185c515d-cd32-44e8-bead-d396687e8ccd",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_TRIGGER_CRED_ID",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "fe1e65f8-eb6a-43b4-973d-2f662284b8a8",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Resolved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "b240d8bc-817e-4dbd-b160-19ddb42413bd",
+              "leftValue": "={{ $json.Citizen_Email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -224,
+        448
+      ],
+      "id": "2abfe310-103d-4ebb-8733-433efbedc1bf",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ ($json.Telegram_User_ID ?? '').toString().trim() }}\n",
+        "text": "={{ `🎉 Civic Complaint Resolved!\\n\\nGood news, ${$('Google Sheets Trigger').item.json.Citizen_Name}! Your reported issue has been resolved.\\n\\n📝 Issue: ${$('Google Sheets Trigger').item.json.AI_Summary}\\n📍 Location: ${$('Google Sheets Trigger').item.json.Location}\\n🏢 Department: ${$('Google Sheets Trigger').item.json.Department}\\n✅ Status: Resolved\\n\\n🙏 Thank you for helping improve our community!` }}\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        432
+      ],
+      "id": "356d9de0-8b48-4ab4-97b8-d35fc1fdea77",
+      "name": "Send a text message2",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1fb622ce-2e51-4929-92e7-422924918785",
+              "leftValue": "={{ Boolean($('Telegram Trigger').item.json.message.photo?.length || $('Telegram Trigger').item.json.message.document) }}\n",
+              "rightValue": "={{ 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        -112
+      ],
+      "id": "2d1ab017-a7eb-460e-b8a5-3515e69ededd",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Telegram Trigger').item.json.message.document?.file_name || ($('Edit Fields1').item.json.Complaint_ID || $now.toMillis()) + '.jpg' }}\n",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1328,
+        -272
+      ],
+      "id": "e0591450-307c-4c66-8385-6f5b1a0554eb",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YOUR_GOOGLE_DRIVE_CRED_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "anyone"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1488,
+        -272
+      ],
+      "id": "285b34bb-e501-406e-b35c-0051e23f5e4d",
+      "name": "Share file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YOUR_GOOGLE_DRIVE_CRED_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bce2acc3-de8d-4ab1-88df-ea29afd395bd",
+              "name": "user_prompt",
+              "value": "={{ $json.message.text || $json.message.caption || \"File uploaded without description.\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        16
+      ],
+      "id": "3a68e24d-9e64-4b60-85af-f8b0bcb44eb8",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Trigger').item.json.message.photo[$('Telegram Trigger').item.json.message.photo.length - 1].file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        -272
+      ],
+      "id": "4a2727f2-cf15-401c-83a1-22816a647a97",
+      "name": "Get a file",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.Citizen_Email.trim() }}\n",
+        "subject": "=Complaint Registered: {{ $('Append row in sheet').item.json.Category }} at {{ $('Append row in sheet').item.json.Location }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; color: #333; max-width: 600px; border: 1px solid #ddd; padding: 20px; border-radius: 6px;\">   <h2 style=\"color: #1b5e20; margin-top: 0;\">✅ Civic Complaint Registered</h2>   <p>Dear <strong>{{ $('Append row in sheet').item.json.Citizen_Name }}</strong>,</p>   <p>Thank you for reporting your civic grievance. Your complaint has been logged and assigned to the relevant department.</p>    <table style=\"width: 100%; border-collapse: collapse; margin: 16px 0;\">     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9; width: 35%;\"><strong>Category</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Category }}</td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Location</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Location }}</td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Assigned Department</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Department }}</td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Priority</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.Priority }}</td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Summary</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Append row in sheet').item.json.AI_Summary }}</td>     </tr>     <tr>       <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Current Status</strong></td>       <td style=\"padding: 8px; border: 1px solid #ddd;\"><strong>Pending</strong></td>     </tr>   </table>    <p>We will send you another email as soon as your issue is resolved.</p>   <p style=\"margin-bottom: 0;\">Regards,<br><strong>CivicAI Grievance Team</strong></p> </div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        96
+      ],
+      "id": "144bc121-bd2e-4b16-bfa6-ef04ba6a9c9b",
+      "name": "Send a message1",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CRED_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ ($('Google Sheets Trigger').item.json.Citizen_Email || '').toString().replace(/[,;\\s]+$/g, '').trim() }}\n",
+        "subject": "=Resolved: Your Civic Complaint at {{ $('Google Sheets Trigger').item.json.Location }}\n",
+        "message": "=<div style=\"font-family: Arial, sans-serif; color: #333; max-width: 600px; border: 1px solid #ddd; padding: 20px; border-radius: 6px;\">\n  <h2 style=\"color: #0d47a1; margin-top: 0;\">🎉 Civic Complaint Resolved</h2>\n  <p>Dear <strong>{{ $('Google Sheets Trigger').item.json.Citizen_Name }}</strong>,</p>\n  <p>Good news! The civic grievance you reported has been reviewed and marked as <strong>Resolved</strong>.</p>\n\n  <table style=\"width: 100%; border-collapse: collapse; margin: 16px 0;\">\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9; width: 35%;\"><strong>Issue Summary</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Google Sheets Trigger').item.json.AI_Summary }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Location</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Google Sheets Trigger').item.json.Location }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Department</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd;\">{{ $('Google Sheets Trigger').item.json.Department }}</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 8px; border: 1px solid #ddd; background: #f9f9f9;\"><strong>Status</strong></td>\n      <td style=\"padding: 8px; border: 1px solid #ddd; color: #1b5e20;\"><strong>Resolved</strong></td>\n    </tr>\n  </table>\n\n  <p>Thank you for helping improve our community!</p>\n  <p style=\"margin-bottom: 0;\">Regards,<br><strong>CivicAI Grievance Team</strong></p>\n</div>\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        432
+      ],
+      "id": "9d48af17-de03-4df0-923c-7d27e6d0b47e",
+      "name": "Send a message2",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CRED_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "contextWindowLength": 6
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        224
+      ],
+      "id": "e452d1dc-c0ae-4524-b2ab-1d2ca39c9aaa",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Complaint_ID": "={{ $json.Complaint_ID }}",
+            "Resolved_At": "={{ $now.setZone('Asia/Kolkata').toFormat('dd LLL yyyy, hh:mm a') }}"
+          },
+          "matchingColumns": [
+            "Complaint_ID"
+          ],
+          "schema": [
+            {
+              "id": "Complaint_ID",
+              "displayName": "Complaint_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Resolved_At",
+              "displayName": "Resolved_At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        256
+      ],
+      "id": "c850e2c6-3e9f-439b-9f40-688f8f9e04de",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        -128
+      ],
+      "id": "0ff0d816-d75e-48b0-95ed-5d498024ef41",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dbbefcae-9a75-4c2c-982a-0b03a969eb4a",
+              "leftValue": "={{ (() => {\n  const norm = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9\\s]/g, ' ').replace(/\\s+/g, ' ').trim();\n  const stop = new Set(['near', 'road', 'cross', 'main', 'street', 'in', 'at', 'the', 'of', 'bengaluru', 'bangalore']);\n  const words = s => norm(s).split(' ').filter(w => w.length > 2 && !stop.has(w));\n  const target = norm($('Edit Fields').item.json.Location);\n  const tWords = words(target);\n  if (!target) return false;\n  const rows = $('Get row(s) in sheet').all().map(i => i.json);\n  return rows.some(r => {\n    if ((r.Status || '').toString().trim().toLowerCase() !== 'pending') return false;\n    const loc = norm(r.Location);\n    if (!loc) return false;\n    if (loc === target || loc.includes(target) || target.includes(loc)) return true;\n    const rWords = words(loc);\n    const shared = tWords.filter(w => rWords.includes(w));\n    return tWords.length > 0 && shared.length >= Math.min(2, tWords.length);\n  });\n})() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        720,
+        -128
+      ],
+      "id": "be3e09a2-a303-459f-91e3-0ea91a2f8ef6",
+      "name": "If3",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ (() => {\n  const norm = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9\\s]/g, ' ').replace(/\\s+/g, ' ').trim();\n  const stop = new Set(['near', 'road', 'cross', 'main', 'street', 'in', 'at', 'the', 'of', 'bengaluru', 'bangalore']);\n  const words = s => norm(s).split(' ').filter(w => w.length > 2 && !stop.has(w));\n  const target = norm($('Edit Fields').item.json.Location);\n  const tWords = words(target);\n  const match = $('Get row(s) in sheet').all().map(i => i.json).find(r => {\n    if ((r.Status || '').toString().trim().toLowerCase() !== 'pending') return false;\n    const loc = norm(r.Location);\n    if (!loc) return false;\n    if (loc === target || loc.includes(target) || target.includes(loc)) return true;\n    const rWords = words(loc);\n    const shared = tWords.filter(w => rWords.includes(w));\n    return tWords.length > 0 && shared.length >= Math.min(2, tWords.length);\n  }) || {};\n  return `Note: A similar open ticket already exists at ${match.Location || target} (Ticket ID: ${match.Complaint_ID || 'N/A'}, Status: ${match.Status || 'Pending'}).`;\n})() }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        -272
+      ],
+      "id": "1d6f6d40-d436-47a6-8a15-04d54762c08e",
+      "name": "Send a text message3",
+      "webhookId": "YOUR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Share file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share file": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "YOUR_VERSION_ID",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "YOUR_WORKFLOW_ID",
+  "tags": []
+}
